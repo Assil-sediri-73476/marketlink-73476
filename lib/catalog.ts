@@ -16,7 +16,7 @@ export async function fetchPartner(url:string|undefined,fetcher:typeof fetch=fet
  try{
  const target=new URL(url);if(target.protocol!=='https:'||target.username||target.password)throw Error('Invalid partner URL');
  const response=await fetcher(target,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(60000),redirect:'error'});
- if(!response.ok)throw Error('Partner returned an error');
+ if(!response.ok)throw Error(`Partner returned HTTP ${response.status}`);
  const reader=response.body?.getReader();if(!reader)throw Error('Empty response');
  let text='',size=0;const decoder=new TextDecoder();
  while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>1000000){await reader.cancel();throw Error('Response too large');}text+=decoder.decode(value,{stream:true});}
@@ -24,5 +24,5 @@ export async function fetchPartner(url:string|undefined,fetcher:typeof fetch=fet
  if(!Array.isArray(data.products)||data.products.length>500)throw Error('Invalid response');
  const products=data.products.map((p:Product)=>{validateProduct(p);if(typeof p.id!=='string'||!p.id||typeof p.updatedAt!=='string')throw Error('Invalid product');return p;});
  return {status:'connected',products,message:'Products retrieved through your partner’s REST API.'};
- }catch{return {status:'unavailable',products:[],message:'Partner products are temporarily unavailable. Your local catalog is still working.'};}
+ }catch(error){console.error('Partner API request failed:',error instanceof Error?error.message:'Unknown error');return {status:'unavailable',products:[],message:'Partner products are temporarily unavailable. Your local catalog is still working.'};}
 }
