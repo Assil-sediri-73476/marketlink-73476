@@ -190,9 +190,11 @@ Keep this hosting project, its D1 database and the GitHub repository active unti
 
 ## Screenshots
 
-The screenshot below shows the real local UI, seeded local database records, and the honest pending partner state. Replace/add a screenshot showing actual partner data after the live integration is configured.
+The screenshots show real local and deployed UIs, seeded local database records, and the honest pending partner state. Add a screenshot showing actual partner data after the live integration is configured.
 
-![Local catalog and pending partner connection](docs/catalog-local.jpg)
+![Deployed catalog and pending partner connection](docs/catalog-live.jpg)
+
+![Local preview](docs/catalog-local.jpg)
 
 ## Remaining collaboration and submission steps
 
@@ -202,3 +204,4 @@ The screenshot below shows the real local UI, seeded local database records, and
 4. Verify real products appear in both directions. Stop the partner API temporarily and confirm local CRUD still works.
 5. Fill the three pending partner fields above, add real integration screenshots, and commit them.
 6. Individually submit your repository URL, your deployed URL and the partner's deployed URL through Platon. Do not submit a fixture-only integration.
+
