@@ -9,7 +9,7 @@ My app:
 https://marketlink-empire-files.amusedacorn32.chatgpt.site
 
 My repository:
-https://github.com/empire-files/marketlink-73476
+https://github.com/Assil-sediri-73476/marketlink-73476
 
 Please provide your student ID, deployed app URL, GitHub repository URL and final HTTPS product endpoint. Please agree to the README API contract before connecting. Return local products only in an object with a `products` array. Each product has id, name, description, price (number), currency, stock (integer), category and updatedAt. Use an empty array for an empty catalog.
 

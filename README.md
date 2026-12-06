@@ -7,7 +7,7 @@ An independent product marketplace built for the Cross-Application REST API Inte
 | Item | Value |
 | --- | --- |
 | Student ID | **73476** |
-| Own repository | https://github.com/empire-files/marketlink-73476 |
+| Own repository | https://github.com/Assil-sediri-73476/marketlink-73476 |
 | Own deployed application | https://marketlink-empire-files.amusedacorn32.chatgpt.site |
 | Own public product API | https://marketlink-empire-files.amusedacorn32.chatgpt.site/api/products |
 | Partner student ID | Pending — to be supplied by partner |
@@ -136,7 +136,7 @@ The local API is independent and remains usable. Partner data is displayed read-
 Use Node.js 22.13+ (Node.js 24 LTS recommended) and npm.
 
 ```sh
-git clone https://github.com/empire-files/marketlink-73476.git
+git clone https://github.com/Assil-sediri-73476/marketlink-73476.git
 cd marketlink-73476
 npm ci
 ```
