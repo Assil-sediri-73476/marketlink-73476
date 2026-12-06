@@ -10,11 +10,11 @@ An independent product marketplace built for the Cross-Application REST API Inte
 | Own repository | https://github.com/Assil-sediri-73476/marketlink-73476 |
 | Own deployed application | https://marketlink-empire-files.amusedacorn32.chatgpt.site |
 | Own public product API | https://marketlink-empire-files.amusedacorn32.chatgpt.site/api/products |
-| Partner student ID | Pending — to be supplied by partner |
-| Partner application | Pending — to be supplied by partner |
-| Partner GitHub repository | Pending — to be supplied by partner |
+| Partner student ID | **73180 — Mohamed Ayad** |
+| Partner application | https://vistula-marketplace-73180.onrender.com |
+| Partner GitHub repository | https://github.com/mohamedayad-73180/vistula-marketplace-73180 |
 
-**Integration status:** this repository implements only student 73476's application. The partner application is independently developed and maintained by the partner. Until `PARTNER_API_URL` is configured and both live applications are tested together, the assignment is **not ready for final submission**. A local fixture test is not evidence of live bidirectional integration.
+**Integration status:** partner details are configured for Mohamed Ayad (73180). This application consumes `https://vistula-marketplace-73180.onrender.com/api/products` from its backend. See `docs/VERIFICATION.md` for the latest live test results. Each student owns and maintains their own application.
 
 ## Features
 
@@ -22,7 +22,7 @@ An independent product marketplace built for the Cross-Application REST API Inte
 - Create, read, update and delete local products using the web interface or REST API.
 - Independent, persistent Cloudflare D1 database (SQLite), accessed through Drizzle ORM.
 - Public read endpoints; write operations require the private administrator token.
-- Server-side partner HTTPS requests with a five-second timeout, redirect rejection, a 1 MB response limit and JSON validation.
+- Server-side partner HTTPS requests with a 60-second timeout, redirect rejection, a 1 MB response limit and JSON validation.
 - Local and external data load separately. Missing, invalid, timed-out or unavailable partner APIs do not block local CRUD.
 - TypeScript, React, Vinext and Cloudflare Workers, deployed through Sites.
 - Example products are demonstration catalog inventory, not actual goods offered for purchase.
@@ -33,13 +33,13 @@ An independent product marketplace built for the Cross-Application REST API Inte
 flowchart LR
     UA[Your browser] -->|same-origin HTTP| A[Application A: MarketLink / 73476]
     A --> DA[(Own D1 database)]
-    UB[Partner browser] -->|same-origin HTTP| B[Application B: partner]
+    UB[Partner browser] -->|same-origin HTTP| B[Application B: Mohamed / 73180]
     B --> DB[(Partner's own database)]
     A -->|Backend GET partner /api/products| B
     B -->|Backend GET MarketLink /api/products| A
 ```
 
-Only API calls connect the applications. Each database is private to its own backend. The two cross-application arrows describe the intended completed integration; the partner endpoints are currently pending. The product API returns **local products only**, preventing recursive imports and duplicate supplier data.
+Only API calls connect the applications. Each database is private to its own backend. Both cross-application arrows use the public product endpoints listed above. The product API returns **local products only**, preventing recursive imports and duplicate supplier data.
 
 ## API contract
 
@@ -145,7 +145,7 @@ Create an untracked `.dev.vars` file in the project root:
 
 ```dotenv
 ADMIN_TOKEN=replace-with-a-random-secret-at-least-24-characters-long
-# PARTNER_API_URL=https://your-partner.example/api/products
+PARTNER_API_URL=https://vistula-marketplace-73180.onrender.com/api/products
 ```
 
 Generate a random token with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Keep it private. Do not commit `.dev.vars` or place the token in browser source code.
@@ -184,7 +184,7 @@ The token loaded from `.dev.vars` must match that deployment. Unit tests use exp
 
 ## Deployment and maintenance
 
-The public app is deployed on Sites with a dedicated D1 database. `.openai/hosting.json` identifies the hosted project and database binding. The production `ADMIN_TOKEN` is configured as a secret; production never reads the local `.dev.vars` file. Configure `PARTNER_API_URL` as a server environment variable and redeploy when your partner provides the canonical endpoint. Source changes must be built and published through Sites; pushing to GitHub alone does not deploy this Sites project.
+The public app is deployed on Sites with a dedicated D1 database. `.openai/hosting.json` identifies the hosted project and database binding. The production `ADMIN_TOKEN` is configured as a secret; production never reads the local `.dev.vars` file. `PARTNER_API_URL` is set to `https://vistula-marketplace-73180.onrender.com/api/products`. The 60-second timeout allows time for the partner service to start; local products load independently during that wait. Update the server environment and redeploy if the partner endpoint changes. Source changes must be built and published through Sites; pushing to GitHub alone does not deploy this Sites project.
 
 Keep this hosting project, its D1 database and the GitHub repository active until the final grade is awarded. Periodically check `/api/health` and both partner views. Do not delete the hosting project or rotate a token used for grading without coordinating. Hosting lifetime cannot be guaranteed by this source code.
 
@@ -196,12 +196,12 @@ The screenshots show real local and deployed UIs, seeded local database records,
 
 ![Local preview](docs/catalog-local.jpg)
 
-## Remaining collaboration and submission steps
+## Final collaboration and submission
 
-1. Partner independently develops/deploys their own application and creates their own GitHub repository.
-2. Exchange student IDs, deployed URLs, repositories and the API contract in `docs/PARTNER-HANDOFF.md`.
-3. Set `PARTNER_API_URL` on this app and have the partner configure this app's public product endpoint on their backend.
-4. Verify real products appear in both directions. Stop the partner API temporarily and confirm local CRUD still works.
-5. Fill the three pending partner fields above, add real integration screenshots, and commit them.
-6. Individually submit your repository URL, your deployed URL and the partner's deployed URL through Platon. Do not submit a fixture-only integration.
-
+1. Review `docs/VERIFICATION.md` and the real integration screenshots.
+2. With Mohamed, complete any remaining partner-owned create/update/delete checks. Each student operates their own product records.
+3. Individually submit these three links through Platon:
+   - Own repository: https://github.com/Assil-sediri-73476/marketlink-73476
+   - Own deployed app: https://marketlink-empire-files.amusedacorn32.chatgpt.site
+   - Partner deployed app: https://vistula-marketplace-73180.onrender.com
+4. Keep both applications, databases and repositories available until the final grade is awarded.
