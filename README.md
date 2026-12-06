@@ -14,7 +14,7 @@ An independent product marketplace built for the Cross-Application REST API Inte
 | Partner application | https://vistula-marketplace-73180.onrender.com |
 | Partner GitHub repository | https://github.com/mohamedayad-73180/vistula-marketplace-73180 |
 
-**Integration status:** partner details are configured for Mohamed Ayad (73180). This application consumes `https://vistula-marketplace-73180.onrender.com/api/products` from its backend. See `docs/VERIFICATION.md` for the latest live test results. Each student owns and maintains their own application.
+**Integration status:** live bidirectional REST integration verified on 6 December 2026. MarketLink displays Mohamed Ayad's five products (PLN); Mohamed's application displays MarketLink's three products (EUR). Creating, updating and deleting a temporary MarketLink product was reflected live in Mohamed's application. See `docs/VERIFICATION.md` for evidence and remaining joint checks. Each student owns and maintains their own application.
 
 ## Features
 
@@ -180,7 +180,13 @@ $env:TEST_BASE_URL='https://marketlink-empire-files.amusedacorn32.chatgpt.site'
 node tests/smoke.mjs
 ```
 
-The token loaded from `.dev.vars` must match that deployment. Unit tests use explicit fixtures, not a second student application.
+The token loaded from `.dev.vars` must match that deployment. Unit tests use explicit fixtures. To verify the real deployed integration, run:
+
+```sh
+node tests/live-integration.mjs
+```
+
+This checks both backend read directions, then creates, updates and removes a temporary product on **MarketLink only**, checking each change through Mohamed's external-products endpoint. It never writes to Mohamed's products or database. It requires the deployed MarketLink administrator token in the ignored `.dev.vars` file.
 
 ## Deployment and maintenance
 
@@ -190,11 +196,15 @@ Keep this hosting project, its D1 database and the GitHub repository active unti
 
 ## Screenshots
 
-The screenshots show real local and deployed UIs, seeded local database records, and the honest pending partner state. Add a screenshot showing actual partner data after the live integration is configured.
+Real screenshots from the two independently hosted applications, taken on 6 December 2026 after live integration tests:
 
-![Deployed catalog and pending partner connection](docs/catalog-live.jpg)
+**MarketLink: local EUR products and external PLN products from Mohamed's backend API.**
 
-![Local preview](docs/catalog-local.jpg)
+![MarketLink live integration](docs/integration-assil.jpg)
+
+**Mohamed's application: its own PLN products and MarketLink's EUR products.**
+
+![Mohamed live integration](docs/integration-mohamed.jpg)
 
 ## Final collaboration and submission
 
